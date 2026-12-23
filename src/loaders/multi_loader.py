@@ -1,21 +1,37 @@
-# ── IMPORTS ────────────────────────────────────────────────
-from langchain_community.document_loaders import PyPDFLoader, CSVLoader, WebBaseLoader
+"""Load every supported source in data/ (+ optional live URLs) into one chunked corpus."""
+from __future__ import annotations
 
-# ── LOAD PDF ────────────────────────────────────────────────
-pdf_loader = PyPDFLoader("data/company_policy.pdf")   # <-- make sure this file exists
-pdf_docs = pdf_loader.load()
-print(f"PDF docs: {len(pdf_docs)}")
+import logging
+from collections import Counter
+from pathlib import Path
 
-# ── LOAD CSV ────────────────────────────────────────────────
-csv_loader = CSVLoader("data/product_faq.csv", source_column="question")  # <-- make sure this file exists
-csv_docs = csv_loader.load()
-print(f"CSV docs: {len(csv_docs)}")
+from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-# ── LOAD WEB DOCS ────────────────────────────────────────────────
-web_loader = WebBaseLoader("https://docs.yourcompany.com/api")  # <-- replace with a real URL
-web_docs = web_loader.load()
-print(f"Web docs: {len(web_docs)}")
+from src.loaders.csv_loader import load_faq_csv
+from src.loaders.pdf_loader import load_pdf
+from src.loaders.web_loader import load_html_file, load_web
 
-# ── MERGE SOURCES ────────────────────────────────────────────────
-all_docs = pdf_docs + csv_docs + web_docs
-print(f"Total merged docs: {len(all_docs)}")
+log = logging.getLogger(__name__)
+
+
+def load_corpus(data_dir: str | Path, web_urls: list[str] | None = None,
+                chunk_size: int = 500, chunk_overlap: int = 50) -> list[Document]:
+    data_dir = Path(data_dir)
+    raw: list[Document] = []
+    for path in sorted(data_dir.glob("*.pdf")):
+        raw += load_pdf(path)
+    for path in sorted(data_dir.glob("*.csv")):
+        raw += load_faq_csv(path)
+    for path in sorted(data_dir.glob("*.html")):
+        raw += load_html_file(path)
+    raw += load_web(web_urls or [])
+    if not raw:
+        raise FileNotFoundError(f"No .pdf, .csv or .html sources found in {data_dir}")
+
+    splitter = RecursiveCharacterTextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap)
+    # CSV rows are atomic Q/A pairs: splitting them would separate a question from its answer.
+    chunks = [d for d in raw if d.metadata["source_type"] == "csv"]
+    chunks += splitter.split_documents([d for d in raw if d.metadata["source_type"] != "csv"])
+    log.info("Loaded %d chunks: %s", len(chunks), dict(Counter(c.metadata["source_type"] for c in chunks)))
+    return chunks

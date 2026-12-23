@@ -1,8 +1,7 @@
-langchain
-langchain-community
-langchain-openai
-langchain-text-splitters
-faiss-cpu
-pinecone-client
-weaviate-client
-pypdf
+langchain-core>=0.3
+langchain-community>=0.3
+langchain-text-splitters>=0.3
+faiss-cpu>=1.8
+pypdf>=4.0
+beautifulsoup4>=4.12
+python-dotenv>=1.0

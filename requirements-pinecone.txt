@@ -1,0 +1,2 @@
+pinecone>=5.0
+langchain-pinecone>=0.2
