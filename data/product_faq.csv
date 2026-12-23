@@ -1,18 +1,13 @@
-import pandas as pd
-
-faq_data = {
-    "question": [
-        "How to reset my password?",
-        "What is the refund policy?",
-        "How do I contact support?"
-    ],
-    "answer": [
-        "Click 'Forgot Password' on the login page.",
-        "Refunds are processed within 7 business days.",
-        "Email support@yourcompany.com or call +91-1234567890."
-    ]
-}
-
-df = pd.DataFrame(faq_data)
-df.to_csv("data/product_faq.csv", index=False)
-print("Synthetic CSV created at data/product_faq.csv")
+question,answer
+How do I reset my Orbit Notes password?,Choose Forgot password on the sign-in page and follow the link sent to your email. The link works for 30 minutes.
+Is there an offline mode?,Yes. Orbit Notes keeps the last 30 days of notes available offline on desktop and mobile. Changes sync when you reconnect.
+How many devices can I use with one account?,Free accounts can sign in on 2 devices. Pro accounts can use up to 5 devices at the same time.
+How much does Orbit Notes Pro cost?,"Pro costs INR 399 per month or INR 3,999 per year. Students get 50 percent off with a valid college email."
+Can I export my notes?,"Yes. Open Settings, then Data, then Export. You can export to Markdown or PDF. Exports of large workspaces are emailed as a download link."
+What file types can I attach to a note?,"You can attach images, PDFs and audio files up to 25 MB each. Pro accounts can attach files up to 200 MB."
+Does Orbit Notes support end-to-end encryption?,Notes marked as Private are end-to-end encrypted. Other notes are encrypted in transit and at rest.
+How do I share a notebook with my team?,"Open the notebook, choose Share and enter their email addresses. You can give each person view or edit access."
+How do I delete my account?,"Go to Settings, then Account, then Delete account. Deletion is permanent after 14 days, during which you can still restore it."
+Is there a Linux app?,Linux is supported through an AppImage and a Snap package. A Flatpak build is planned.
+How do I contact support?,Email help@orbitlabs.example or use the in-app chat. Pro customers get replies within 4 working hours.
+Why did my sync fail?,"Check your internet connection and make sure you are on version 2.3 or later. If the problem continues, sign out and back in to refresh your session."

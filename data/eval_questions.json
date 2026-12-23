@@ -1,0 +1,18 @@
+[
+ {"id":"D01","question":"How many vacation days do I get each year?","expected_source":"company_policy.pdf","expected_fact":"24 days"},
+ {"id":"D02","question":"Do I need a doctor's note if I'm off sick?","expected_source":"company_policy.pdf","expected_fact":"medical certificate"},
+ {"id":"D03","question":"How long is leave for the primary caregiver after a baby?","expected_source":"company_policy.pdf","expected_fact":"26 weeks"},
+ {"id":"D04","question":"How many days a week can I work from home?","expected_source":"company_policy.pdf","expected_fact":"3 days per week"},
+ {"id":"D05","question":"What is the deadline to claim back business expenses?","expected_source":"company_policy.pdf","expected_fact":"30 days"},
+ {"id":"D06","question":"What is my yearly budget for courses and books?","expected_source":"company_policy.pdf","expected_fact":"50,000"},
+ {"id":"D07","question":"By when must a lost laptop be reported?","expected_source":"company_policy.pdf","expected_fact":"24 hours"},
+ {"id":"D08","question":"How long is the notice period when I resign?","expected_source":"company_policy.pdf","expected_fact":"60 days"},
+ {"id":"D09","question":"Does the app work without an internet connection?","expected_source":"product_faq.csv","expected_fact":"offline"},
+ {"id":"D10","question":"What does the Pro plan cost per month?","expected_source":"product_faq.csv","expected_fact":"399"},
+ {"id":"D11","question":"How can I invite colleagues to a notebook?","expected_source":"product_faq.csv","expected_fact":"Share"},
+ {"id":"D12","question":"What changed in the 2.4 release?","expected_source":"release_notes.html","expected_fact":"table editor"},
+ {"id":"D13","question":"Which release brought Linux support?","expected_source":"release_notes.html","expected_fact":"AppImage"},
+ {"id":"D14","question":"What is the capital of France?","expected_source":null,"expected_fact":null},
+ {"id":"D15","question":"Who won the cricket world cup?","expected_source":null,"expected_fact":null},
+ {"id":"D16","question":"How do I configure a Kubernetes ingress controller?","expected_source":null,"expected_fact":null}
+]

@@ -1,0 +1,11 @@
+[
+ {"id":"H01","question":"How much notice do I have to give before taking time off?","expected_source":"company_policy.pdf","expected_fact":"5 working days"},
+ {"id":"H02","question":"What is the screen lock timeout for company laptops?","expected_source":"company_policy.pdf","expected_fact":"5 minutes"},
+ {"id":"H03","question":"Is there a student discount?","expected_source":"product_faq.csv","expected_fact":"50 percent"},
+ {"id":"H04","question":"What is the maximum attachment size on a free account?","expected_source":"product_faq.csv","expected_fact":"25 MB"},
+ {"id":"H05","question":"What did the 2.3 update fix?","expected_source":"release_notes.html","expected_fact":"attachments larger than 20 MB"},
+ {"id":"H06","question":"How long does probation last for new joiners?","expected_source":"company_policy.pdf","expected_fact":"6 months"},
+ {"id":"H07","question":"What is the best pizza topping?","expected_source":null,"expected_fact":null},
+ {"id":"H08","question":"Explain how photosynthesis works.","expected_source":null,"expected_fact":null},
+ {"id":"H09","question":"Does Orbit Notes have an iOS home screen widget?","expected_source":null,"expected_fact":null}
+]
